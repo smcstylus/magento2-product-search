@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Search - etc/adminhtml/menu.xml.
+ *
+ * @author    Mihai Calin SIMION <simion.mihai.calin@gmail.com> | https://www.smcstylus.com/
+ * @copyright Copyright (c) 2026 Mihai Calin SIMION
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-search
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd"><menu>
+    <add id="SMCstylus_ProductSearch::section" title="Product Search" module="SMCstylus_ProductSearch" parent="SMCstylus_MainCore::root" sortOrder="640" resource="Magento_Backend::admin"/>
+    <add id="SMCstylus_ProductSearch::config" title="Settings" module="SMCstylus_ProductSearch" parent="SMCstylus_ProductSearch::section" action="adminhtml/system_config/edit/section/smc_productsearch" sortOrder="10" resource="SMCstylus_ProductSearch::config"/>
+    <add id="SMCstylus_ProductSearch::help" title="Help" module="SMCstylus_ProductSearch" parent="SMCstylus_ProductSearch::section" action="smcproductsearch/help/index" sortOrder="20" resource="SMCstylus_ProductSearch::help"/>
+    <add id="SMCstylus_ProductSearch::about" title="About" module="SMCstylus_ProductSearch" parent="SMCstylus_ProductSearch::section" action="smcproductsearch/about/index" sortOrder="30" resource="SMCstylus_ProductSearch::about"/>
+</menu></config>

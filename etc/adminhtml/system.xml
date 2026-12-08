@@ -1,0 +1,252 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Search - etc/adminhtml/system.xml.
+ *
+ * @author    Mihai Calin SIMION <simion.mihai.calin@gmail.com> | https://www.smcstylus.com/
+ * @copyright Copyright (c) 2026 Mihai Calin SIMION
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-search
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_productsearch" translate="label" sortOrder="640" showInDefault="1" showInWebsite="0" showInStore="1">
+            <label>Product Search</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_ProductSearch::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[When No, the native search suggestions are left exactly as Magento ships them. Set it per Store View from the scope selector.]]></comment>
+                </field>
+                <field id="min_chars" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Minimum characters</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-2-10</validate>
+                    <comment><![CDATA[How many characters the customer types before suggestions appear (2 to 10).]]></comment>
+                </field>
+                <field id="apply_results" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Also apply to the results page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Yes: the results page, the advanced search and the GraphQL search use the same prefix matching and the "Results page restriction". No: they stay completely native.]]></comment>
+                </field>
+            </group>
+            <group id="suggest" translate="label" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>Suggestions</label>
+                <field id="page_size" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Items per load</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-20</validate>
+                    <comment><![CDATA[How many products (and blog posts) each load adds, 1 to 20.]]></comment>
+                </field>
+                <field id="load_more" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Show "Load more"</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="limit_enabled" translate="label comment" type="select" sortOrder="22" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Limit the suggestions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Yes: "Load more" stops at the maximum below. No: it stops at 10,000, the most the search engine returns.]]></comment>
+                </field>
+                <field id="limit" translate="label comment" type="text" sortOrder="24" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Maximum suggestions</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-200-10000</validate>
+                    <comment><![CDATA[How many products (and blog posts) "Load more" can reach for one term, 200 to 10,000.]]></comment>
+                    <depends><field id="limit_enabled">1</field></depends>
+                </field>
+                <field id="show_image" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Show the image</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="image_size" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Image size</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\ImageSize</source_model>
+                    <comment><![CDATA[Square, in pixels.]]></comment>
+                </field>
+            </group>
+            <group id="price" translate="label" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>Price</label>
+                <field id="show" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Show the price</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Turn it off on a catalog-only Store View.]]></comment>
+                </field>
+                <field id="unit" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Price unit</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\PriceUnit</source_model>
+                    <backend_model>SMCstylus\ProductSearch\Model\Config\Backend\QtyAttribute</backend_model>
+                    <comment><![CDATA[Per box shows the product price as it is. Per unit of measure divides it by the quantity per box.]]></comment>
+                </field>
+                <field id="qty_attribute" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Quantity-per-box attribute</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\ProductAttributes</source_model>
+                    <comment><![CDATA[The product attribute that holds the quantity (for example the coverage) of one box. A comma is accepted as decimal separator. Products without a positive value show the whole price.]]></comment>
+                    <depends>
+                        <field id="unit">unit</field>
+                    </depends>
+                </field>
+                <field id="unit_label" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Unit label</label>
+                    <comment><![CDATA[Written after the price, with the spaces you want, for example " /m²". Write it per Store View in the store language.]]></comment>
+                    <depends>
+                        <field id="unit">unit</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="search_suggest" translate="label comment" sortOrder="35" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>Suggestions: search in</label>
+                <comment><![CDATA[Where the suggestion window looks for the term. At least one field must be on.]]></comment>
+                <field id="name" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Name</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>SMCstylus\ProductSearch\Model\Config\Backend\SearchIn</backend_model>
+                    <comment><![CDATA[Weighs ten times any other field, so the products with the term in their name come first.]]></comment>
+                </field>
+                <field id="sku" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>SKU</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="description" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Description</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="short_description" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Short description</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="url_key" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>URL key</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="categories" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Category names</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[The names of the categories the product is in.]]></comment>
+                </field>
+                <field id="other" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Other searchable attributes</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[The other product attributes set to "Use in Search" (Stores > Attributes > Product), such as a colour or a brand.]]></comment>
+                </field>
+                <field id="word_start" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Match the beginning of words</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Yes: "lumin" also finds "Luminous". No: only whole words match.]]></comment>
+                </field>
+            </group>
+            <group id="restrict_suggest" translate="label comment" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>Suggestions restriction</label>
+                <comment><![CDATA[Which products the suggestion window may show.]]></comment>
+                <field id="mode" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Mode</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\RestrictionMode</source_model>
+                    <backend_model>SMCstylus\ProductSearch\Model\Config\Backend\Restriction</backend_model>
+                    <comment><![CDATA[No restriction returns every product that is visible in search. The other modes keep only the products that match.]]></comment>
+                </field>
+                <field id="option_ids" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Allowed values</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\AttributeOptions</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment><![CDATA[Values of one attribute only; the attribute follows from the values you pick. Saving values of two attributes is refused. Changing the attribute triggers a search reindex.]]></comment>
+                    <depends>
+                        <field id="mode">attribute</field>
+                    </depends>
+                </field>
+                <field id="category_ids" translate="label comment" type="multiselect" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Allowed categories</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\Categories</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment><![CDATA[A product matches when it is in one of these categories or in a subcategory of them.]]></comment>
+                    <depends>
+                        <field id="mode">category</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="restrict_results" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>Results page restriction</label>
+                <comment><![CDATA[Which products the results page, the advanced search and the GraphQL search may return. Used only while "Also apply to the results page" is Yes.]]></comment>
+                <depends>
+                    <field id="*/general/apply_results">1</field>
+                </depends>
+                <field id="mode" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Mode</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\RestrictionMode</source_model>
+                    <backend_model>SMCstylus\ProductSearch\Model\Config\Backend\Restriction</backend_model>
+                    <comment><![CDATA[No restriction returns every product that is visible in search. The other modes keep only the products that match.]]></comment>
+                </field>
+                <field id="option_ids" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Allowed values</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\AttributeOptions</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment><![CDATA[Values of one attribute only; the attribute follows from the values you pick. Saving values of two attributes is refused. Changing the attribute triggers a search reindex.]]></comment>
+                    <depends>
+                        <field id="mode">attribute</field>
+                    </depends>
+                </field>
+                <field id="category_ids" translate="label comment" type="multiselect" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Allowed categories</label>
+                    <source_model>SMCstylus\ProductSearch\Model\Config\Source\Categories</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment><![CDATA[A product matches when it is in one of these categories or in a subcategory of them.]]></comment>
+                    <depends>
+                        <field id="mode">category</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="search_results" translate="label comment" sortOrder="55" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>Results page: search in</label>
+                <comment><![CDATA[Where the results page and the GraphQL search look for the term (the advanced search keeps the fields of its form). Used only while "Also apply to the results page" is Yes. At least one field must be on.]]></comment>
+                <depends>
+                    <field id="*/general/apply_results">1</field>
+                </depends>
+                <field id="name" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Name</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>SMCstylus\ProductSearch\Model\Config\Backend\SearchIn</backend_model>
+                    <comment><![CDATA[Weighs ten times any other field, so the products with the term in their name come first.]]></comment>
+                </field>
+                <field id="sku" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>SKU</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="description" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Description</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="short_description" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Short description</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="url_key" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>URL key</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="categories" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Category names</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[The names of the categories the product is in.]]></comment>
+                </field>
+                <field id="other" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Other searchable attributes</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[The other product attributes set to "Use in Search" (Stores > Attributes > Product), such as a colour or a brand.]]></comment>
+                </field>
+                <field id="word_start" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Match the beginning of words</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Yes: "lumin" also finds "Luminous". No: only whole words match.]]></comment>
+                </field>
+            </group>
+            <group id="blog" translate="label" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="1">
+                <label>Blog</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Show blog posts</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <frontend_model>SMCstylus\ProductSearch\Block\Adminhtml\System\BlogField</frontend_model>
+                    <comment><![CDATA[Adds a Posts section below the products when the blog has a matching post on the Store View.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

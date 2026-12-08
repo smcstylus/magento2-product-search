@@ -1,0 +1,30 @@
+{
+  "name": "smcstylus/module-product-search",
+  "description": "Product-only search suggestions for the Magento storefront, with prefix matching, optional price and image, optional blog posts, and restrictions on what search returns.",
+  "type": "magento2-module",
+  "version": "1.2.0",
+  "license": "MIT",
+  "authors": [{"name": "Mihai Calin SIMION", "email": "simion.mihai.calin@gmail.com", "homepage": "https://www.smcstylus.com/", "role": "Developer"}],
+  "require": {
+    "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+    "magento/framework": "103.0.*",
+    "magento/module-catalog": "*",
+    "magento/module-catalog-search": "*",
+    "magento/module-page-cache": "100.4.*",
+    "magento/module-search": "*",
+    "magento/module-advanced-search": "*",
+    "smcstylus/module-main-core": ">=1.30.5"
+  },
+  "autoload": {"files": ["registration.php"], "psr-4": {"SMCstylus\\ProductSearch\\": ""}},
+  "extra": {"smcstylus": {
+    "menu_group": "catalog", "icon_class": "ri-search-line", "release_date": "2026-12-08",
+    "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15"},
+    "php": {"min": "8.1", "maxTested": "8.1"},
+    "requires": ["SMCstylus_MainCore>=1.30.5"],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-search",
+      "docs": "https://github.com/smcstylus/magento2-product-search#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-search/blob/main/CHANGELOG.md"
+    }
+  }}
+}

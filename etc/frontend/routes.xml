@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Search - etc/frontend/routes.xml.
+ *
+ * @author    Mihai Calin SIMION <simion.mihai.calin@gmail.com> | https://www.smcstylus.com/
+ * @copyright Copyright (c) 2026 Mihai Calin SIMION
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-search
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd"><router id="standard"><route id="smcproductsearch" frontName="smcproductsearch"><module name="SMCstylus_ProductSearch"/></route></router></config>

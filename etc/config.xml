@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Search - etc/config.xml.
+ *
+ * @author    Mihai Calin SIMION <simion.mihai.calin@gmail.com> | https://www.smcstylus.com/
+ * @copyright Copyright (c) 2026 Mihai Calin SIMION
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-search
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_productsearch>
+            <general>
+                <enabled>1</enabled>
+                <min_chars>3</min_chars>
+                <apply_results>1</apply_results>
+            </general>
+            <suggest>
+                <page_size>5</page_size>
+                <load_more>1</load_more>
+                <limit_enabled>1</limit_enabled>
+                <limit>500</limit>
+                <show_image>1</show_image>
+                <image_size>56</image_size>
+            </suggest>
+            <price>
+                <show>0</show>
+                <unit>box</unit>
+                <qty_attribute></qty_attribute>
+                <unit_label></unit_label>
+            </price>
+            <restrict_suggest>
+                <mode>none</mode>
+                <option_ids></option_ids>
+                <category_ids></category_ids>
+            </restrict_suggest>
+            <restrict_results>
+                <mode>none</mode>
+                <option_ids></option_ids>
+                <category_ids></category_ids>
+            </restrict_results>
+            <search_suggest>
+                <name>1</name>
+                <sku>1</sku>
+                <description>1</description>
+                <short_description>1</short_description>
+                <url_key>1</url_key>
+                <categories>0</categories>
+                <other>1</other>
+                <word_start>1</word_start>
+            </search_suggest>
+            <search_results>
+                <name>1</name>
+                <sku>1</sku>
+                <description>1</description>
+                <short_description>1</short_description>
+                <url_key>1</url_key>
+                <categories>0</categories>
+                <other>1</other>
+                <word_start>1</word_start>
+            </search_results>
+            <blog>
+                <enabled>0</enabled>
+            </blog>
+        </smc_productsearch>
+    </default>
+</config>

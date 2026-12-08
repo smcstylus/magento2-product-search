@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Search - etc/di.xml.
+ *
+ * @author    Mihai Calin SIMION <simion.mihai.calin@gmail.com> | https://www.smcstylus.com/
+ * @copyright Copyright (c) 2026 Mihai Calin SIMION
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-search
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="additionalFieldsProviderForElasticsearch" type="Magento\AdvancedSearch\Model\Adapter\DataMapper\AdditionalFieldsProvider">
+        <arguments>
+            <argument name="fieldsProviders" xsi:type="array">
+                <item name="smc_productsearch_restriction" xsi:type="object">SMCstylus\ProductSearch\Model\Adapter\RestrictionFieldsProvider</item>
+                <item name="smc_productsearch_category_names" xsi:type="object">SMCstylus\ProductSearch\Model\Adapter\CategoryNamesProvider</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\CatalogSearch\Model\Search\Request\ModifierComposite">
+        <arguments>
+            <argument name="modifiers" xsi:type="array">
+                <item name="smc_productsearch" xsi:type="object">SMCstylus\ProductSearch\Model\Search\RequestModifier</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Search\Search">
+        <plugin name="smc_productsearch_bind" type="SMCstylus\ProductSearch\Plugin\Search\BindPlaceholders"/>
+    </type>
+</config>
