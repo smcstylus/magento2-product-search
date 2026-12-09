@@ -3,8 +3,8 @@
  * native term suggestions are switched off and the suggestions script is loaded on the first focus or keystroke;
  * the form, its submit and the theme's active state stay native. With the module off, nothing changes.
  *
- * @author    Mihai Calin SIMION <simion.mihai.calin@gmail.com> | https://www.smcstylus.com/
- * @copyright Copyright (c) 2026 Mihai Calin SIMION
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-product-search
  */

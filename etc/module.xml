@@ -3,12 +3,12 @@
 /**
  * Product Search - etc/module.xml.
  *
- * @author    Mihai Calin SIMION <simion.mihai.calin@gmail.com> | https://www.smcstylus.com/
- * @copyright Copyright (c) 2026 Mihai Calin SIMION
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-product-search
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
-    <module name="SMCstylus_ProductSearch" setup_version="1.2.0"><sequence><module name="Magento_CatalogSearch"/><module name="Magento_Search"/><module name="Magento_AdvancedSearch"/><module name="Magento_PageCache"/><module name="SMCstylus_MainCore"/></sequence></module>
+    <module name="SMCstylus_ProductSearch" setup_version="1.2.1"><sequence><module name="Magento_CatalogSearch"/><module name="Magento_Search"/><module name="Magento_AdvancedSearch"/><module name="Magento_PageCache"/><module name="SMCstylus_MainCore"/></sequence></module>
 </config>

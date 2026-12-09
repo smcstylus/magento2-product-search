@@ -2,9 +2,21 @@
   "name": "smcstylus/module-product-search",
   "description": "Product-only search suggestions for the Magento storefront, with prefix matching, optional price and image, optional blog posts, and restrictions on what search returns.",
   "type": "magento2-module",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "MIT",
-  "authors": [{"name": "Mihai Calin SIMION", "email": "simion.mihai.calin@gmail.com", "homepage": "https://www.smcstylus.com/", "role": "Developer"}],
+  "authors": [
+    {
+      "name": "Mihai-Călin SIMION",
+      "email": "smcstylus@gmail.com",
+      "homepage": "https://www.smcstylus.com",
+      "role": "Developer"
+    }
+  ],
+  "homepage": "https://github.com/smcstylus/magento2-product-search",
+  "support": {
+    "issues": "https://github.com/smcstylus/magento2-product-search/issues",
+    "source": "https://github.com/smcstylus/magento2-product-search"
+  },
   "require": {
     "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
     "magento/framework": "103.0.*",
@@ -17,7 +29,7 @@
   },
   "autoload": {"files": ["registration.php"], "psr-4": {"SMCstylus\\ProductSearch\\": ""}},
   "extra": {"smcstylus": {
-    "menu_group": "catalog", "icon_class": "ri-search-line", "release_date": "2026-12-08",
+    "menu_group": "catalog", "icon_class": "ri-search-line", "release_date": "2026-12-09",
     "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15"},
     "php": {"min": "8.1", "maxTested": "8.1"},
     "requires": ["SMCstylus_MainCore>=1.30.5"],
