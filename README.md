@@ -163,6 +163,7 @@ Left behind: the settings under `smc_productsearch/*`. The module has no tables;
 - Repository: <https://github.com/smcstylus/magento2-product-search>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-product-search/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-product-search>
 
 ## License
 
